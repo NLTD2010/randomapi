@@ -1,0 +1,102 @@
+openapi: 3.0.3
+
+info:
+  title: Random API
+  version: 1.0.0
+  description: Simple API that provides random facts, jokes, and an echo endpoint.
+
+servers:
+  - url: /
+
+paths:
+  /:
+    get:
+      summary: API information
+      responses:
+        '200':
+          description: API metadata
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  name:
+                    type: string
+                    example: Random API
+                  version:
+                    type: string
+                    example: "1.0"
+
+  /fact:
+    get:
+      summary: Get a random fact
+      responses:
+        '200':
+          description: Random fact returned successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  fact:
+                    type: string
+                    example: "A shrimp's heart is in its head."
+                  source:
+                    type: string
+                    example: uselessfacts.jsph.pl
+        '500':
+          description: Failed to fetch fact
+
+  /joke:
+    get:
+      summary: Get a random joke
+      responses:
+        '200':
+          description: Random joke returned successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  joke:
+                    type: string
+                    example: "Why do Java developers wear glasses? Because they don't C#."
+        '500':
+          description: Failed to fetch joke
+
+  /echo:
+    post:
+      summary: Echo back a message
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - message
+              properties:
+                message:
+                  type: string
+                  example: Hello world
+      responses:
+        '200':
+          description: Message echoed successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  received:
+                    type: string
+                    example: Hello world
+        '400':
+          description: Message is missing
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: empty message

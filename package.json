@@ -1,0 +1,19 @@
+{
+  "name": "randomapi",
+  "module": "index.ts",
+  "type": "module",
+  "private": false,
+  "scripts": {
+    "dev": "bun --watch index.ts",
+    "start": "bun index.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "hono": "^4.12.25"
+  }
+}
